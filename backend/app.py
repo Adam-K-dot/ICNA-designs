@@ -9,6 +9,7 @@ from fastapi.responses import JSONResponse
 
 from backend.model import predict
 from backend.registry import (
+    MIN_OBSERVATIONS,
     InsufficientHistory,
     ModelRegistry,
     UnknownTown,
@@ -71,7 +72,7 @@ async def _insufficient_history_handler(_request, exc: InsufficientHistory):
             "error": "insufficient history",
             "town": exc.town,
             "observations": exc.observations,
-            "required": 36,
+            "required": MIN_OBSERVATIONS,
             "detail": str(exc),
         },
     )

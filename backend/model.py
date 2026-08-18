@@ -16,7 +16,10 @@ import numpy as np
 
 from backend.data_loader import TownSeries
 
-Z_95 = 1.96  # normal quantile for a 95% interval
+Z_95 = 1.96  # normal quantile for a 95% interval. This is a normal
+# approximation rather than the exact Student-t quantile; with n >= 36 (our
+# minimum observation threshold) the t correction is under 2%, so it is
+# immaterial here.
 
 
 @dataclass(frozen=True)

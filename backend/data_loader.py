@@ -73,8 +73,6 @@ def load_town_series(
 
     result: dict[str, TownSeries] = {}
     for town, group in long.groupby("RegionName", sort=False):
-        if group.empty:
-            continue
         county = str(group["CountyName"].iloc[0]).replace(" County", "")
         result[str(town)] = TownSeries(
             town=str(town),

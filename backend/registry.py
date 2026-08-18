@@ -8,7 +8,7 @@ import difflib
 from dataclasses import dataclass
 from pathlib import Path
 
-from backend.data_loader import TownSeries, load_town_series
+from backend.data_loader import DATA_PATH, TownSeries, load_town_series
 from backend.model import TownModel, fit_town
 
 MIN_OBSERVATIONS = 36
@@ -83,5 +83,5 @@ class ModelRegistry:
 
 def build_registry(path: Path | None = None) -> ModelRegistry:
     """Load the dataset and fit every eligible town."""
-    series = load_town_series() if path is None else load_town_series(path=path)
+    series = load_town_series(path=path or DATA_PATH)
     return ModelRegistry(series)
