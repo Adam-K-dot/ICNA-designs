@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Suffolk County Housing Market, 1986–2026</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%2314532d%22/%3E%3Ctext x=%2216%22 y=%2222%22 font-size=%2214%22 font-family=%22sans-serif%22 font-weight=%22700%22 fill=%22%23ffffff%22 text-anchor=%22middle%22%3ELI%3C/text%3E%3C/svg%3E" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="ticker-bar">
+  <div class="ticker-inner">
+    <span class="ticker-item"><span class="t-lbl">Suffolk median</span> $899K <span class="t-up">▲</span></span>
+    <span class="ticker-sep">·</span>
+    <span class="ticker-item"><span class="t-lbl">vs. 2024</span> +$46.3K</span>
+    <span class="ticker-sep">·</span>
+    <span class="ticker-item"><span class="t-lbl">Latest actual</span> $937,000 (Jun. 2026)</span>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="nav-wrap">
+    <div class="brand">
+      <span class="mark">LI</span>
+      <span>LI Housing Market<span class="brand-sub">Nassau &amp; Suffolk data</span></span>
+    </div>
+    <div class="header-search">
+      <span class="search-icon">🔍</span>
+      <input id="headerSearch" type="text" placeholder="Search a town, ZIP area, or county…" autocomplete="off" />
+      <div class="search-suggest" id="headerSuggest"></div>
+    </div>
+    <nav class="site-nav">
+      <a href="index.html">Home</a>
+      <a href="nassau.html">Nassau County</a>
+      <a href="suffolk.html" class="active">Suffolk County</a>
+      <a href="comparison.html">Compare Counties</a>
+      <a href="sources.html">Sources</a>
+    </nav>
+  </div>
+</header>
+
+<div class="breadcrumb-bar">
+  <div class="breadcrumb">
+    <a href="index.html">Home</a><span class="sep">/</span><span class="current">Suffolk County</span>
+  </div>
+</div>
+
+<main>
+
+  <section class="hero page-hero" style="background: linear-gradient(160deg, #123a63 0%, #1e5a94 55%, #2a78d6 100%);">
+    <div class="hero-inner">
+      <p class="eyebrow">Suffolk County, New York</p>
+      <h1>Long Island's largest county — and its fastest-closing gap.</h1>
+      <p class="lead">
+        Suffolk stretches from Huntington's North Shore all the way to Montauk —
+        more than half of Long Island's land area, once dominated by farmland and
+        summer communities. It's spent the last decade catching up to Nassau's
+        price levels, and by 2025 the two counties were essentially tied.
+      </p>
+      <div class="hero-chips">
+        <span class="hero-chip">📍 5 towns profiled below</span>
+        <span class="hero-chip">🏡 median $899K (2025)</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section tight">
+    <div class="grid-4">
+      <div class="stat-tile icon-tile">
+        <div class="tile-ic" style="background:#e7f0fb;color:var(--series-suffolk);">💰</div>
+        <div><div class="label">Median price, 2025</div><div class="value">$899K</div><div class="delta">+ $46.3K vs. 2024</div></div>
+      </div>
+      <div class="stat-tile icon-tile">
+        <div class="tile-ic" style="background:#e7f0fb;color:var(--series-suffolk);">🕰️</div>
+        <div><div class="label">Median price, 1986</div><div class="value">$177K</div><div class="delta">40 years ago</div></div>
+      </div>
+      <div class="stat-tile icon-tile">
+        <div class="tile-ic" style="background:#e7f0fb;color:var(--series-suffolk);">📈</div>
+        <div><div class="label">Growth since 1986</div><div class="value">≈ 5.1×</div><div class="delta">roughly +408%</div></div>
+      </div>
+      <div class="stat-tile icon-tile">
+        <div class="tile-ic" style="background:#e7f0fb;color:var(--series-suffolk);">🏛️</div>
+        <div><div class="label">Census stock value</div><div class="value">$578.4K</div><div class="delta">2020–24 ACS estimate</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section tight">
+    <div class="grid-2">
+      <div class="chart-card">
+        <div class="chart-head">
+          <h3>Suffolk County estimated median home price, 1986–2026</h3>
+        </div>
+        <span class="chart-note">Latest actual: $937,000 (Jun. 2026) · nominal dollars</span>
+        <div class="chart-canvas-wrap">
+          <canvas id="suffolkChart"></canvas>
+        </div>
+        <button class="table-toggle" onclick="toggleTable('suffolkTableWrap', this)">View data table</button>
+        <div class="data-table-wrap" id="suffolkTableWrap">
+          <table class="data-table" id="suffolkTable">
+            <caption>Suffolk County — FHFA House Price Index (2000=100) and estimated median sale price by year. Click a column header to sort.</caption>
+            <thead>
+              <tr><th>Year</th><th>HPI (2000=100)</th><th>Est. median price</th></tr>
+            </thead>
+            <tbody id="suffolkTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="li-map-card">
+        <div class="chart-head"><h3>Where Suffolk sits on Long Island</h3></div>
+        <div class="li-map-wrap" id="liMapMini">
+          <svg viewBox="0 0 1000 320" xmlns="http://www.w3.org/2000/svg">
+            <path class="region nassau muted" data-title="Nassau County" data-sub="View Nassau data" data-href="nassau.html"
+              d="M10,110 C60,80 150,72 225,80 C255,85 262,108 260,138 C257,172 222,203 148,207 C78,210 28,190 12,155 Z" />
+            <path class="region suffolk" data-title="Suffolk County" data-sub="You are here"
+              d="M270,80 C345,67 430,66 500,72 C540,76 560,66 600,52 C660,32 760,20 850,30 C900,36 940,48 955,68 C965,82 955,98 920,100 C880,103 840,96 800,104 C775,109 760,122 762,138 C764,155 785,168 815,178 C860,193 915,198 950,215 C972,226 975,245 950,255 C910,270 850,262 805,245 C770,232 745,210 720,190 C700,175 685,158 660,150 C635,142 610,150 590,168 C560,195 500,212 420,210 C345,208 280,192 268,160 C262,138 264,105 270,80 Z" />
+            <text class="region-label" x="135" y="150" text-anchor="middle" opacity="0.7">NASSAU</text>
+            <text class="region-label" x="470" y="145" text-anchor="middle">SUFFOLK</text>
+
+            <circle class="town-dot" r="6" cx="330" cy="90" data-title="Huntington" data-sub="North Shore commuter town" data-href="#huntington"/>
+            <text class="town-label" x="330" y="80" text-anchor="middle">Huntington</text>
+            <circle class="town-dot" r="6" cx="555" cy="100" data-title="Brookhaven" data-sub="Largest town by area" data-href="#brookhaven"/>
+            <text class="town-label" x="555" y="90" text-anchor="middle">Brookhaven</text>
+            <circle class="town-dot" r="6" cx="470" cy="190" data-title="Islip &amp; Babylon" data-sub="South Shore commuter belt" data-href="#babylon-islip"/>
+            <text class="town-label" x="470" y="205" text-anchor="middle">Islip / Babylon</text>
+            <circle class="town-dot" r="6" cx="620" cy="120" data-title="Riverhead" data-sub="North Fork &amp; wine country" data-href="#riverhead"/>
+            <text class="town-label" x="620" y="110" text-anchor="middle">Riverhead</text>
+            <circle class="town-dot" r="6" cx="900" cy="238" data-title="The Hamptons" data-sub="$8.5M median, Sagaponack (2016)" data-href="#southampton"/>
+            <text class="town-label" x="900" y="228" text-anchor="middle">The Hamptons</text>
+          </svg>
+          <div class="map-tooltip" id="mapTooltipMini"></div>
+        </div>
+        <p class="map-caption">Stylized, not to scale. Click a dot to jump to that town below.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section tight">
+    <div class="callout">
+      <strong>How to read the chart:</strong> 1986–2024 figures are estimated by
+      scaling the FHFA's county-level House Price Index to a real 2025 market
+      anchor (Realtor.com's median listing price). They track real appreciation
+      closely but are not verified sale-price medians for those years. The 2025
+      and 2026 points are actual Realtor.com figures. Full methodology on the
+      <a href="sources.html">Sources page</a>.
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="section-title">Why Suffolk is catching up</h2>
+    <p class="section-sub">
+      Suffolk is more than 900 square miles — roughly twice Nassau's size — and
+      for most of the 20th century that meant farmland, potato fields, and summer
+      colonies rather than year-round suburbs. That gave Suffolk something Nassau
+      ran out of decades ago: room to build. New housing supply kept prices
+      relatively moderate even as Nassau filled up.
+    </p>
+    <p class="section-sub">
+      Two things changed that. First, the East End — the Hamptons on the South
+      Fork and the North Fork's wine country around Riverhead — became one of the
+      most expensive seasonal real estate markets in the country, pulling
+      Suffolk's average up sharply at the top end. Second, the 2020–2022
+      remote-work migration sent New York City buyers looking for space across
+      the entire county, not just the East End, compressing decades of price
+      convergence into a few years. By 2025, Suffolk's countywide median had
+      essentially caught up to Nassau's.
+    </p>
+  </section>
+
+  <section class="section tight">
+    <div class="section-head-row">
+      <div>
+        <h2 class="section-title">Suffolk towns, in brief</h2>
+        <p class="section-sub">From North Shore commuter towns to the East End's seasonal luxury market.</p>
+      </div>
+    </div>
+
+    <div class="town-filter">
+      <span class="search-icon">🔍</span>
+      <input id="suffolkTownFilter" type="text" placeholder="Filter towns by name…" autocomplete="off" />
+    </div>
+
+    <div class="grid-3" id="suffolkTownGrid">
+      <div class="town-card" id="huntington">
+        <h4>Huntington <span class="tag">Town</span></h4>
+        <div class="town-figures">$164,200 median household income</div>
+        <p>A North Shore town founded in 1653, transformed by the LIRR into a
+          commuter suburb after WWII. Affluent, strict on zoning, and consistently
+          one of Suffolk's priciest towns.</p>
+      </div>
+      <div class="town-card" id="southampton">
+        <h4>Southampton (The Hamptons) <span class="tag">Town</span></h4>
+        <div class="town-figures">$8.5M median sale price, Sagaponack (2016)</div>
+        <p>Founded in 1640, now one of the most exclusive residential markets in
+          the country. The 11962 zip code (Sagaponack) has been ranked the most
+          expensive in the U.S.</p>
+      </div>
+      <div class="town-card" id="riverhead">
+        <h4>Riverhead &amp; the North Fork <span class="tag">Town</span></h4>
+        <div class="town-figures">Suffolk's agricultural core</div>
+        <p>Home to roughly 20,000 of Long Island's 35,000 farmland acres and a
+          growing wine country. Riverhead has been the county seat since 1727 and
+          remains far more affordable than the South Fork across the bay.</p>
+      </div>
+      <div class="town-card" id="babylon-islip">
+        <h4>Babylon &amp; Islip <span class="tag">Towns</span></h4>
+        <div class="town-figures">South Shore commuter belt</div>
+        <p>Dense, LIRR-served South Shore towns closer to the Nassau border —
+          Suffolk's more affordable, more suburban answer to Nassau's commuter
+          towns, and gateways to Fire Island.</p>
+      </div>
+      <div class="town-card" id="brookhaven">
+        <h4>Brookhaven <span class="tag">Town</span></h4>
+        <div class="town-figures">Suffolk's largest town by area</div>
+        <p>Spanning nearly the full width of the island from the North Shore to
+          the Atlantic, Brookhaven is a patchwork of hamlets with widely varying
+          price points, anchored by Stony Brook University and the Brookhaven
+          National Laboratory.</p>
+      </div>
+      <div class="town-card" id="peconic">
+        <h4>Peconic County (never happened) <span class="tag">History</span></h4>
+        <div class="town-figures">A secession movement</div>
+        <p>Periodic proposals to split Suffolk's five East End towns into their
+          own "Peconic County" reflect just how differently the East End's
+          real estate economy behaves from the rest of Suffolk.</p>
+      </div>
+    </div>
+    <p class="town-filter-empty" id="suffolkTownEmpty">No towns match that search.</p>
+  </section>
+
+  <section class="section tight">
+    <div class="card">
+      <p style="margin:0; color: var(--ink-secondary); font-size:0.9rem;">
+        <strong>For context:</strong> the U.S. Census Bureau's American Community
+        Survey (2020–2024, 5-year estimate) puts Suffolk's median value of all
+        owner-occupied housing units — including long-owned homes not currently
+        for sale — at <strong>$578,400</strong>. That figure runs lower than the
+        current market medians above because it reflects the entire owned housing
+        stock, not just homes that changed hands recently.
+      </p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-top">
+    <div>
+      <div class="footer-brand"><span class="mark">LI</span> LI Housing Market</div>
+      <p class="footer-blurb">An independent data overview of Long Island's housing
+        market, built from federal housing-finance data and current market
+        listings.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Explore</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="nassau.html">Nassau County</a></li>
+        <li><a href="comparison.html">Compare counties</a></li>
+        <li><a href="sources.html">Sources &amp; methodology</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Suffolk towns</h4>
+      <ul>
+        <li><a href="#huntington">Huntington</a></li>
+        <li><a href="#southampton">Southampton (Hamptons)</a></li>
+        <li><a href="#riverhead">Riverhead / North Fork</a></li>
+        <li><a href="#brookhaven">Brookhaven</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Nassau towns</h4>
+      <ul>
+        <li><a href="nassau.html#garden-city">Garden City</a></li>
+        <li><a href="nassau.html#great-neck">Great Neck</a></li>
+        <li><a href="nassau.html#levittown">Levittown</a></li>
+        <li><a href="nassau.html#long-beach">Long Beach</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-inner">
+    <div>Long Island Housing Market · Suffolk County</div>
+    <div><a href="nassau.html">See Nassau County →</a> · <a href="comparison.html">Compare both counties →</a></div>
+  </div>
+</footer>
+
+<script src="chart.umd.js"></script>
+<script src="data.js"></script>
+<script>
+  renderLineChart("suffolkChart", [
+    { label: "Suffolk County", data: LI_DATA.priceEstimate.suffolk, color: "#2a78d6" },
+  ]);
+
+  (function () {
+    const body = document.getElementById("suffolkTableBody");
+    LI_DATA.years.forEach((y, i) => {
+      const hpi = LI_DATA.hpi.suffolk[i];
+      const price = LI_DATA.priceEstimate.suffolk[i];
+      body.insertAdjacentHTML(
+        "beforeend",
+        `<tr><td>${y}</td><td>${hpi !== null ? hpi.toFixed(2) : "—"}</td><td>${fmtUSD(price)}</td></tr>`
+      );
+    });
+  })();
+
+  initSortableTable("suffolkTable");
+  initSiteSearch("headerSearch", "headerSuggest");
+  initTownFilter("suffolkTownFilter", "suffolkTownGrid", "suffolkTownEmpty");
+  initMapTooltips("liMapMini", "mapTooltipMini");
+</script>
+
+</body>
+</html>
