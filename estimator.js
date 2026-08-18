@@ -1,0 +1,149 @@
+/* ============================================================
+   Home-value estimator — talks to the local FastAPI backend.
+
+   Replaces the previous widget, which hashed whatever text you
+   typed into an arbitrary number. Every figure shown here comes
+   from a regression fit to real Zillow ZHVI data; when the data
+   can't support an estimate, we say so instead of inventing one.
+   ============================================================ */
+
+const API_BASE = "http://127.0.0.1:8000";
+
+const OFFLINE_MESSAGE =
+  "Live estimates require the local API. Start it with " +
+  "<code>uvicorn backend.app:app --port 8000</code> — see " +
+  "<code>backend/README.md</code>.";
+
+async function fetchJSON(path) {
+  const response = await fetch(API_BASE + path);
+  const body = await response.json().catch(() => ({}));
+  if (!response.ok) {
+    const error = new Error(body.detail || body.error || "Request failed");
+    error.status = response.status;
+    error.body = body;
+    throw error;
+  }
+  return body;
+}
+
+/* Human-readable message for each documented API error. */
+function messageForError(err) {
+  if (err.status === 409) {
+    return (
+      "<strong>Not enough data.</strong> " +
+      err.body.town +
+      " has only " +
+      err.body.observations +
+      " months of recorded values; " +
+      err.body.required +
+      " are needed to fit a model. Rather than show you a number the data " +
+      "can't support, we show you this."
+    );
+  }
+  if (err.status === 404) {
+    const hints = (err.body.suggestions || []).join(", ");
+    return "Town not found." + (hints ? " Did you mean: " + hints + "?" : "");
+  }
+  if (err.status === 400) {
+    return err.body.detail || "That year is outside the supported range.";
+  }
+  return null; // treated as offline
+}
+
+function initEstimator(config) {
+  const townSelect = document.getElementById(config.townSelect);
+  const yearInput = document.getElementById(config.yearInput);
+  const button = document.getElementById(config.button);
+  const loading = document.getElementById(config.loading);
+  const errorBox = document.getElementById(config.error);
+  const result = document.getElementById(config.result);
+  if (!townSelect || !button || !result) return;
+
+  function showError(html) {
+    result.hidden = true;
+    loading.hidden = true;
+    errorBox.innerHTML = html;
+    errorBox.hidden = false;
+  }
+
+  /* Populate the dropdown. Towns without enough data are listed but
+     disabled, so the site is honest about its coverage instead of
+     pretending they don't exist. */
+  async function loadTowns() {
+    try {
+      const data = await fetchJSON("/api/towns");
+      data.towns.forEach((t) => {
+        const option = document.createElement("option");
+        option.value = t.town;
+        option.textContent = t.town + " (" + t.county + ")";
+        if (!t.modelable) {
+          option.disabled = true;
+          option.textContent += " — Zillow coverage began 2023";
+        }
+        townSelect.appendChild(option);
+      });
+    } catch (err) {
+      button.disabled = true;
+      showError(OFFLINE_MESSAGE);
+    }
+  }
+
+  async function run() {
+    const town = townSelect.value;
+    if (!town) {
+      showError("Pick a town first.");
+      return;
+    }
+    result.hidden = true;
+    errorBox.hidden = true;
+    loading.hidden = false;
+
+    try {
+      const data = await fetchJSON(
+        "/api/estimate?town=" +
+          encodeURIComponent(town) +
+          "&year=" +
+          encodeURIComponent(yearInput.value)
+      );
+      render(data);
+    } catch (err) {
+      showError(messageForError(err) || OFFLINE_MESSAGE);
+    }
+  }
+
+  function render(data) {
+    loading.hidden = true;
+    errorBox.hidden = true;
+    result.hidden = false;
+
+    document.getElementById("estValue").textContent = fmtUSD(data.estimate);
+    document.getElementById("estRange").textContent =
+      "95% prediction interval: " +
+      fmtUSD(data.interval.low) +
+      " – " +
+      fmtUSD(data.interval.high);
+
+    // The meter now means something: it's the model's R² for this town.
+    const fitPercent = Math.round(data.r_squared * 100);
+    document.getElementById("estMeterFill").style.width = fitPercent + "%";
+    document.getElementById("estConfidenceText").textContent =
+      "R² = " + data.r_squared.toFixed(3);
+
+    const facts = [
+      (data.annual_appreciation * 100).toFixed(2) + "%/yr appreciation",
+      data.observations + " monthly observations",
+      data.data_range,
+      data.extrapolated ? "Forecast — beyond observed data" : "Within observed range",
+    ];
+    document.getElementById("estComps").innerHTML = facts
+      .map((f) => '<span class="comp-chip">' + f + "</span>")
+      .join("");
+  }
+
+  button.addEventListener("click", run);
+  yearInput.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") run();
+  });
+
+  loadTowns();
+}

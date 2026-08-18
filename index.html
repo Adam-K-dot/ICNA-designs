@@ -85,12 +85,10 @@
 
     <div class="estimator-card">
       <form class="estimator-form" onsubmit="return false;">
-        <input id="estAddress" type="text" placeholder="Enter an address, e.g. 12 Maple Ave, Garden City" autocomplete="off" />
-        <select id="estCounty">
-          <option value="">Auto-detect county</option>
-          <option value="nassau">Nassau County</option>
-          <option value="suffolk">Suffolk County</option>
+        <select id="estTown">
+          <option value="">Select a town…</option>
         </select>
+        <input id="estYear" type="number" min="2012" max="2035" step="1" value="2028" placeholder="Year" />
         <button type="button" id="estBtn">Get estimate</button>
       </form>
 
@@ -102,20 +100,26 @@
             <div class="estimator-range" id="estRange"></div>
           </div>
           <div class="estimator-meter-block">
-            <div class="estimator-label">Confidence</div>
+            <div class="estimator-label">Model fit (R²)</div>
             <div class="meter"><div class="meter-track"><div class="meter-fill" id="estMeterFill"></div></div></div>
             <div class="estimator-meter-value" id="estConfidenceText"></div>
           </div>
         </div>
         <div class="estimator-comps">
-          <div class="estimator-label">Comparable towns nearby (illustrative)</div>
+          <div class="estimator-label">How this estimate was produced</div>
           <div class="comp-chips" id="estComps"></div>
         </div>
       </div>
 
-      <div class="estimator-loading" id="estLoading" hidden>Crunching (imaginary) comps…</div>
+      <div class="estimator-loading" id="estLoading" hidden>Fitting the model…</div>
+      <div class="estimator-loading" id="estError" hidden></div>
 
-      <p class="estimator-disclaimer">⚠️ <strong>Not a real estimate.</strong> This widget makes up a number from the text you type — it doesn't look at any actual property, tax, or listing data. Built for fun, not for pricing a sale, refinance, or argument with your assessor.</p>
+      <p class="estimator-disclaimer">📊 <strong>How this works.</strong> Estimates come from a
+        least-squares regression fit to real Zillow Home Value Index data for each town
+        (2012 onward), served by the local API in <code>backend/</code>. The range is a 95%
+        prediction interval — it widens the further the year is from the observed data.
+        Towns with fewer than 36 months of data get no estimate at all.
+        <a href="sources.html#methodology">Full methodology →</a></p>
     </div>
   </section>
 
@@ -300,11 +304,19 @@
 
 <script src="chart.umd.js"></script>
 <script src="data.js"></script>
+<script src="estimator.js"></script>
 <script>
   initSiteSearch("headerSearch", "headerSuggest");
   initSiteSearch("heroSearch", "heroSuggest");
   initMapTooltips("liMap", "mapTooltip");
-  initHomeEstimator("estAddress", "estCounty", "estBtn", "estLoading", "estResult");
+  initEstimator({
+    townSelect: "estTown",
+    yearInput: "estYear",
+    button: "estBtn",
+    loading: "estLoading",
+    error: "estError",
+    result: "estResult",
+  });
 </script>
 
 </body>
