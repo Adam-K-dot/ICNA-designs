@@ -6,6 +6,7 @@ from backend.registry import (
     ModelRegistry,
     TownInfo,
     UnknownTown,
+    build_registry,
 )
 
 
@@ -40,7 +41,9 @@ def test_towns_with_enough_data_are_modelable(registry):
 
 
 def test_thin_town_is_listed_but_not_modelable(registry):
-    # Huntington really does have only ~32 observations in the live data.
+    # This fixture gives Huntington 32 observations (a deliberately
+    # below-threshold test value). In the live data Huntington actually has
+    # 33; Hempstead and Oyster Bay are the towns with 32.
     by_name = {t.town: t for t in registry.towns()}
     assert by_name["Huntington"].modelable is False
     assert by_name["Huntington"].county == "Suffolk"
@@ -86,3 +89,18 @@ def test_series_for_returns_observed_history(registry):
 def test_series_for_unknown_town_raises(registry):
     with pytest.raises(UnknownTown):
         registry.series_for("Nowhere")
+
+
+def test_real_dataset_composes():
+    """Pins the figures quoted in backend/README.md and sources.html.
+
+    Every other test runs on synthetic fixtures, so without this a truncated
+    or re-columned dataset would leave the whole suite green.
+    """
+    registry = build_registry()
+    towns = registry.towns()
+    assert len(towns) == 188
+    assert sum(1 for t in towns if not t.modelable) == 14
+    assert registry.get("Garden City").n == 175
+    with pytest.raises(InsufficientHistory):
+        registry.get("Huntington")
