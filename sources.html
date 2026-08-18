@@ -167,10 +167,11 @@
       <h3>Data source</h3>
       <p>Zillow Home Value Index (ZHVI), city level, all homes, smoothed and
         seasonally adjusted. We filter the national file to the towns in Nassau
-        and Suffolk counties, which yields roughly 190 towns with monthly values
-        from January 2000 through the present. The dataset is published free by
-        Zillow Research and requires no API key, so anyone can reproduce these
-        numbers.</p>
+        and Suffolk counties, which yields roughly 190 towns. About 140 of them
+        have monthly values back to January 2000; the rest begin later as
+        Zillow expanded its town-level coverage, with 14 starting only in late
+        2023. The dataset is published free by Zillow Research and requires no
+        API key, so anyone can reproduce these numbers.</p>
 
       <h3>The model</h3>
       <p>For each town we fit an ordinary least-squares regression of
@@ -186,27 +187,38 @@
         post-2020 surge, leaving it roughly $200,000 short on a typical town.
         Restricting the fit to 2012 onward — the post-crash era — describes a
         single consistent regime and fits far better:</p>
-      <table class="data-table">
-        <thead>
-          <tr><th>Town</th><th>Actual, July 2026</th><th>Fit from 2000</th><th>R²</th><th>Fit from 2012</th><th>R²</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>Garden City</td><td>$1,401,920</td><td>$1,182,841</td><td>0.804</td><td>$1,245,064</td><td>0.959</td></tr>
-          <tr><td>Levittown</td><td>$739,573</td><td>$647,248</td><td>0.783</td><td>$729,603</td><td>0.995</td></tr>
-        </tbody>
-      </table>
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr><th>Town</th><th>Actual, July 2026</th><th>Fit, Jan 2026 (from 2000)</th><th>R²</th><th>Fit, Jan 2026 (from 2012)</th><th>R²</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Garden City</td><td>$1,401,920</td><td>$1,182,841</td><td>0.804</td><td>$1,245,064</td><td>0.959</td></tr>
+            <tr><td>Levittown</td><td>$739,573</td><td>$647,248</td><td>0.783</td><td>$729,603</td><td>0.995</td></tr>
+          </tbody>
+        </table>
+      </div>
       <p>We also tested adding a curve (a quadratic term). It scored well inside
-        the observed range but extrapolated absurdly — for one thinly-sampled
-        town it projected prices <em>falling</em> to $545,593 by 2031, against
-        that town's actual current value of $887,346. That is textbook
-        overfitting, so we kept the simpler model.</p>
+        the observed range but extrapolated absurdly — for Huntington, a
+        thinly-sampled town, it projected prices <em>falling</em> to $545,593 by
+        2031, against that town's actual current value of $887,346. That is
+        textbook overfitting, so we kept the simpler model.</p>
 
       <h3>What the range means</h3>
       <p>The range shown with each estimate is a 95% prediction interval,
         computed from how far the town's actual observations sit from the fitted
-        line. It widens the further the requested year is from the data, which
-        is the honest behavior: a 2035 projection genuinely is less certain than
-        a 2020 one.</p>
+        line. It describes scatter around the trend <strong>assuming the
+        post-2012 trend continues</strong> — it is not uncertainty about whether
+        that assumption holds, which is the larger risk in any long-horizon
+        figure.</p>
+      <p>Two honest caveats. First, the interval widens only slightly with
+        distance from the data — about ±6.5% in 2026 versus ±6.7% in 2035 —
+        because 175 monthly observations anchor the fit tightly. Second,
+        Zillow's index is smoothed and seasonally adjusted, so consecutive
+        months are highly correlated (the residuals here have a lag-1
+        autocorrelation of about 0.99). The standard interval formula assumes
+        independent observations, so the true coverage of this "95%" band is
+        likely wider than 95%.</p>
 
       <h3>Towns we won't estimate</h3>
       <p>Zillow's coverage is uneven. Some towns have only a couple of years of

@@ -117,8 +117,8 @@
       <p class="estimator-disclaimer">📊 <strong>How this works.</strong> Estimates come from a
         least-squares regression fit to real Zillow Home Value Index data for each town
         (2012 onward), served by the local API in <code>backend/</code>. The range is a 95%
-        prediction interval — it widens the further the year is from the observed data.
-        Towns with fewer than 36 months of data get no estimate at all.
+        prediction interval — it describes scatter around the fitted trend, and assumes
+        that trend continues. Towns with fewer than 36 months of data get no estimate at all.
         <a href="sources.html#methodology">Full methodology →</a></p>
     </div>
   </section>
