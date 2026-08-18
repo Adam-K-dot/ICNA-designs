@@ -7,8 +7,14 @@ Zillow ZHVI data, replacing the site's previous hash-based placeholder.
 
 ```bash
 python -m venv .venv
+
+# Windows
 .venv/Scripts/python.exe -m pip install -r backend/requirements.txt
 .venv/Scripts/python.exe -m uvicorn backend.app:app --reload --port 8000
+
+# macOS / Linux
+.venv/bin/python -m pip install -r backend/requirements.txt
+.venv/bin/python -m uvicorn backend.app:app --reload --port 8000
 ```
 
 Interactive API docs: <http://127.0.0.1:8000/docs>
@@ -38,7 +44,7 @@ interpretable: `exp(slope) - 1` is the annual appreciation rate.
 2008 crash and cannot keep up with the post-2020 surge. Figures below are as
 of the committed dataset (through July 2026):
 
-| Town | Actual (2026-07) | Fit 2000+ | R² | Fit 2012+ | R² |
+| Town | Actual (2026-07) | Fit, Jan 2026 (from 2000) | R² | Fit, Jan 2026 (from 2012) | R² |
 |---|---|---|---|---|---|
 | Garden City | $1,401,920 | $1,182,841 | 0.804 | $1,245,064 | **0.959** |
 | Levittown | $739,573 | $647,248 | 0.783 | $729,603 | **0.995** |
@@ -67,11 +73,13 @@ Long-horizon forecasts should be read as trend extension, not prediction.
 download. To regenerate it from Zillow:
 
 ```bash
-.venv/Scripts/python.exe -m backend.refresh_data
+.venv/Scripts/python.exe -m backend.refresh_data   # Windows
+.venv/bin/python -m backend.refresh_data           # macOS / Linux
 ```
 
 ## Tests
 
 ```bash
-.venv/Scripts/python.exe -m pytest backend/tests/ -v
+.venv/Scripts/python.exe -m pytest backend/tests/ -v   # Windows
+.venv/bin/python -m pytest backend/tests/ -v           # macOS / Linux
 ```
