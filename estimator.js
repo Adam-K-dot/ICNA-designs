@@ -26,28 +26,53 @@ async function fetchJSON(path) {
   return body;
 }
 
+/* Minimal HTML-escaping for API-supplied values interpolated into a string
+   that is later assigned via innerHTML. Nothing here is reachable through the
+   UI today (values come from a committed CSV and a <select>), but escaping
+   keeps that true even if the data changes. */
+function escapeHtml(value) {
+  return String(value)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
 /* Human-readable message for each documented API error. */
 function messageForError(err) {
   if (err.status === 409) {
+    // Unreachable through the UI: towns below the observation threshold are
+    // rendered as disabled <option>s, so the form can never submit one. Kept
+    // as defense-in-depth in case that ever changes.
     return (
       "<strong>Not enough data.</strong> " +
-      err.body.town +
+      escapeHtml(err.body.town) +
       " has only " +
-      err.body.observations +
+      escapeHtml(err.body.observations) +
       " months of recorded values; " +
-      err.body.required +
+      escapeHtml(err.body.required) +
       " are needed to fit a model. Rather than show you a number the data " +
       "can't support, we show you this."
     );
   }
   if (err.status === 404) {
-    const hints = (err.body.suggestions || []).join(", ");
+    const hints = (err.body.suggestions || []).map(escapeHtml).join(", ");
     return "Town not found." + (hints ? " Did you mean: " + hints + "?" : "");
   }
   if (err.status === 400) {
     return err.body.detail || "That year is outside the supported range.";
   }
-  return null; // treated as offline
+  if (err.status !== undefined) {
+    // A recognized HTTP response, but not one of the documented error
+    // shapes above (e.g. a 500 from a missing dataset file). The API is
+    // clearly reachable, so don't tell the user it's offline.
+    return (
+      "The API responded with an error (" +
+      err.status +
+      "). Check the terminal running uvicorn."
+    );
+  }
+  return null; // fetch itself failed (no response at all) — genuinely offline
 }
 
 function initEstimator(config) {
@@ -96,6 +121,10 @@ function initEstimator(config) {
     const town = townSelect.value;
     if (!town) {
       showError("Pick a town first.");
+      return;
+    }
+    if (!yearInput.value) {
+      showError("Enter a year between 2012 and 2035.");
       return;
     }
     result.hidden = true;
