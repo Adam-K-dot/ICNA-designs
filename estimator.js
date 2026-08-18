@@ -59,6 +59,9 @@ function initEstimator(config) {
   const result = document.getElementById(config.result);
   if (!townSelect || !button || !result) return;
 
+  let townsLoaded = false;
+  let requestToken = 0;
+
   function showError(html) {
     result.hidden = true;
     loading.hidden = true;
@@ -82,6 +85,7 @@ function initEstimator(config) {
         }
         townSelect.appendChild(option);
       });
+      townsLoaded = true;
     } catch (err) {
       button.disabled = true;
       showError(OFFLINE_MESSAGE);
@@ -98,6 +102,11 @@ function initEstimator(config) {
     errorBox.hidden = true;
     loading.hidden = false;
 
+    // Request token so a late response can't overwrite a newer one if the
+    // user changes the town/year and re-submits before this one resolves.
+    const token = ++requestToken;
+    button.disabled = true;
+
     try {
       const data = await fetchJSON(
         "/api/estimate?town=" +
@@ -105,9 +114,18 @@ function initEstimator(config) {
           "&year=" +
           encodeURIComponent(yearInput.value)
       );
+      if (token !== requestToken) return; // superseded by a newer request
       render(data);
     } catch (err) {
+      if (token !== requestToken) return; // superseded by a newer request
       showError(messageForError(err) || OFFLINE_MESSAGE);
+    } finally {
+      // Only re-enable if this is still the latest request, and only if the
+      // town list actually loaded — if it never loaded, the button should
+      // stay disabled (loadTowns() already disabled it for that reason).
+      if (token === requestToken && townsLoaded) {
+        button.disabled = false;
+      }
     }
   }
 
