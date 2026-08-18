@@ -1,0 +1,4 @@
+RegionID,SizeRank,RegionName,RegionType,StateName,State,Metro,CountyName,2011-12-31,2012-01-31,2012-02-29,2012-03-31
+31695,2125,Garden City,city,NY,NY,"New York-Newark-Jersey City, NY-NJ-PA",Nassau County,600000,610000,620000,630000
+31694,1732,Garden City,city,KS,KS,"Garden City, KS",Finney County,100000,101000,102000,103000
+830736,985,Hempstead,city,NY,NY,"New York-Newark-Jersey City, NY-NJ-PA",Nassau County,,,300000,310000
