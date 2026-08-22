@@ -7,7 +7,19 @@
    can't support an estimate, we say so instead of inventing one.
    ============================================================ */
 
-const API_BASE = "http://127.0.0.1:8000";
+// Use the local backend during development, the deployed one in production.
+const IS_LOCAL =
+  location.protocol === "file:" ||
+  location.hostname === "localhost" ||
+  location.hostname === "127.0.0.1";
+
+const API_BASE = IS_LOCAL
+  ? "http://127.0.0.1:8000"
+  : "https://icna-housing-api.onrender.com";   // <-- your Render URL here
+
+// Free tiers sleep when idle. Nudge the API awake as soon as the page loads
+// so it is usually ready by the time someone submits the form.
+fetch(API_BASE + "/api/health").catch(() => {});
 
 const OFFLINE_MESSAGE =
   "Live estimates require the local API. Start it with " +
