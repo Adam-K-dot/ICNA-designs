@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Sources &amp; Methodology — LI Housing Market</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%2314532d%22/%3E%3Ctext x=%2216%22 y=%2222%22 font-size=%2214%22 font-family=%22sans-serif%22 font-weight=%22700%22 fill=%22%23ffffff%22 text-anchor=%22middle%22%3ELI%3C/text%3E%3C/svg%3E" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="ticker-bar">
+  <div class="ticker-inner">
+    <span class="ticker-item"><span class="t-lbl">Data through</span> Jun. 2026</span>
+    <span class="ticker-sep">·</span>
+    <span class="ticker-item"><span class="t-lbl">Primary sources</span> FHFA · Realtor.com · U.S. Census</span>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="nav-wrap">
+    <div class="brand">
+      <span class="mark">LI</span>
+      <span>LI Housing Market<span class="brand-sub">Nassau &amp; Suffolk data</span></span>
+    </div>
+    <div class="header-search">
+      <span class="search-icon">🔍</span>
+      <input id="headerSearch" type="text" placeholder="Search a town, ZIP area, or county…" autocomplete="off" />
+      <div class="search-suggest" id="headerSuggest"></div>
+    </div>
+    <nav class="site-nav">
+      <a href="index.html">Home</a>
+      <a href="nassau.html">Nassau County</a>
+      <a href="suffolk.html">Suffolk County</a>
+      <a href="comparison.html">Compare Counties</a>
+      <a href="sources.html" class="active">Sources</a>
+    </nav>
+  </div>
+</header>
+
+<div class="breadcrumb-bar">
+  <div class="breadcrumb">
+    <a href="index.html">Home</a><span class="sep">/</span><span class="current">Sources &amp; Methodology</span>
+  </div>
+</div>
+
+<main>
+
+  <section class="hero page-hero">
+    <div class="hero-inner">
+      <p class="eyebrow">Sources &amp; Methodology</p>
+      <h1>Where the numbers come from, and how they were built.</h1>
+      <p class="lead">
+        Every figure on this site traces back to a public data source. This page
+        explains what each source measures, and exactly how the 40-year "estimated
+        median price" figures on the Nassau, Suffolk, and comparison pages were
+        derived.
+      </p>
+    </div>
+  </section>
+
+  <section class="section tight">
+    <h2 class="section-title">Primary data sources</h2>
+    <ul class="source-list">
+      <li>
+        <div class="src-name">Federal Housing Finance Agency — All-Transactions House Price Index (county-level, annual)</div>
+        <div class="src-desc">
+          The backbone of every chart on this site. FHFA publishes a repeat-sales
+          house price index for nearly every U.S. county, going back in most cases
+          to the mid-1970s, indexed to a base year (2000 = 100 for the Nassau and
+          Suffolk county series used here). It measures <em>price appreciation</em>,
+          not a dollar median — which is exactly what makes it useful for a
+          40-year trend line, since dollar-median data that far back is much
+          harder to come by at the county level. Retrieved via the Federal
+          Reserve Bank of St. Louis's FRED database (series
+          <code>ATNHPIUS36059A</code> for Nassau County and
+          <code>ATNHPIUS36103A</code> for Suffolk County).
+        </div>
+      </li>
+      <li>
+        <div class="src-name">Realtor.com — Housing Inventory Core Metrics (median listing price, monthly)</div>
+        <div class="src-desc">
+          Actual dollar median listing prices by county, available monthly from
+          July 2016 onward. Used as the real-dollar "anchor" for the price
+          estimates below, and used directly (no estimation) for the 2025 and
+          2026 data points on every chart. Also retrieved via FRED.
+        </div>
+      </li>
+      <li>
+        <div class="src-name">U.S. Census Bureau — American Community Survey 5-Year Estimates (QuickFacts)</div>
+        <div class="src-desc">
+          Median value of <em>all</em> owner-occupied housing units, 2020–2024
+          estimate: $684,700 for Nassau County, $578,400 for Suffolk County. This
+          is a broader, slower-moving measure than a market sale price — it
+          reflects what every owner reports their home is worth, including homes
+          that haven't been on the market in decades — which is why it runs lower
+          than the current listing-price medians used elsewhere on this site. Shown
+          for context on the Nassau and Suffolk pages, not used in the trend charts.
+        </div>
+      </li>
+      <li>
+        <div class="src-name">Wikipedia (town &amp; county background)</div>
+        <div class="src-desc">
+          Used only for narrative, historical, and demographic background on
+          individual towns and villages (e.g. Levittown's original 1949 sale
+          price, Garden City's founding, Great Neck's literary history, the
+          Peconic County secession proposals) — not for any of the price-trend
+          figures.
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <section class="section tight">
+    <h2 class="section-title">How the "estimated median price" figures were built</h2>
+    <div class="card">
+      <p style="color:var(--ink-secondary); line-height:1.65; margin-top:0;">
+        Verified, dollar-denominated median sale prices for Nassau and Suffolk
+        counties are only readily available back to about 2016. To show a full
+        40-year trend, this site scales the FHFA price index — which does go
+        back far enough — to a real, known dollar figure:
+      </p>
+      <ol style="color:var(--ink-secondary); line-height:1.7;">
+        <li>Take each county's actual median listing price for June 2025 from
+          Realtor.com ($899,000 for both counties) as the anchor point.</li>
+        <li>Take the FHFA index value for that same year (299.95 for Nassau,
+          315.65 for Suffolk).</li>
+        <li>For every other year, estimated price = anchor price × (that year's
+          index value ÷ the anchor year's index value).</li>
+      </ol>
+      <p style="color:var(--ink-secondary); line-height:1.65;">
+        Example: Nassau's 1986 index value was 60.70. 899,000 × (60.70 ÷ 299.95) ≈
+        <strong>$181,900</strong>.
+      </p>
+      <p style="color:var(--ink-secondary); line-height:1.65; margin-bottom:0;">
+        This method accurately reflects <em>relative</em> price appreciation —
+        it's the same technique economists use to convert a price index into
+        dollar terms — but the resulting historical dollar figures are estimates,
+        not verified transaction medians. The 2025 and 2026 points are not
+        estimated at all; they're Realtor.com's actual reported medians for those
+        months.
+      </p>
+    </div>
+  </section>
+
+  <section class="section tight">
+    <div class="callout navy">
+      <strong>Limitations to keep in mind:</strong> figures are nominal dollars
+      (not adjusted for inflation), county-wide medians can mask large differences
+      between individual towns, and the FHFA index is based on repeat sales of
+      the same properties over time, which can behave differently from a
+      given month's median listing or sale price. Treat every number here as a
+      solid directional picture of the market, not a precise valuation for any
+      individual home.
+    </div>
+  </section>
+
+  <section class="section tight" id="methodology">
+    <h2 class="section-title">How the town-level estimator works</h2>
+    <p class="section-sub">
+      The estimator on the homepage is backed by a regression model fit to real
+      data. This section documents where that data comes from, how the model is
+      built, and — just as importantly — what it cannot do.
+    </p>
+
+    <div class="card">
+      <h3>Data source</h3>
+      <p>Zillow Home Value Index (ZHVI), city level, all homes, smoothed and
+        seasonally adjusted. We filter the national file to the towns in Nassau
+        and Suffolk counties, which yields roughly 190 towns. About 140 of them
+        have monthly values back to January 2000; the rest begin later as
+        Zillow expanded its town-level coverage, with 14 starting only in late
+        2023. The dataset is published free by Zillow Research and requires no
+        API key, so anyone can reproduce these numbers.</p>
+
+      <h3>The model</h3>
+      <p>For each town we fit an ordinary least-squares regression of
+        <em>log(home value)</em> against time. Home prices compound by
+        percentage rather than by a fixed dollar amount each year, so taking the
+        logarithm turns exponential growth into a straight line. A useful
+        consequence: the slope of that line converts directly into an annual
+        appreciation rate.</p>
+
+      <h3>Why the model starts at 2012</h3>
+      <p>A single straight line drawn through 2000–2026 fits Long Island badly.
+        It gets dragged down by the 2008 crash and then cannot keep up with the
+        post-2020 surge, leaving it roughly $200,000 short on a typical town.
+        Restricting the fit to 2012 onward — the post-crash era — describes a
+        single consistent regime and fits far better:</p>
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr><th>Town</th><th>Actual, July 2026</th><th>Fit, Jan 2026 (from 2000)</th><th>R²</th><th>Fit, Jan 2026 (from 2012)</th><th>R²</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Garden City</td><td>$1,401,920</td><td>$1,182,841</td><td>0.804</td><td>$1,245,064</td><td>0.959</td></tr>
+            <tr><td>Levittown</td><td>$739,573</td><td>$647,248</td><td>0.783</td><td>$729,603</td><td>0.995</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>We also tested adding a curve (a quadratic term). It scored well inside
+        the observed range but extrapolated absurdly — for Huntington, a
+        thinly-sampled town, it projected prices <em>falling</em> to $545,593 by
+        2031, against that town's actual current value of $887,346. That is
+        textbook overfitting, so we kept the simpler model.</p>
+
+      <h3>What the range means</h3>
+      <p>The range shown with each estimate is a 95% prediction interval,
+        computed from how far the town's actual observations sit from the fitted
+        line. It describes scatter around the trend <strong>assuming the
+        post-2012 trend continues</strong> — it is not uncertainty about whether
+        that assumption holds, which is the larger risk in any long-horizon
+        figure.</p>
+      <p>Two honest caveats. First, the interval widens only slightly with
+        distance from the data — about ±6.5% in 2026 versus ±6.7% in 2035 —
+        because 175 monthly observations anchor the fit tightly. Second,
+        Zillow's index is smoothed and seasonally adjusted, so consecutive
+        months are highly correlated (the residuals here have a lag-1
+        autocorrelation of about 0.99). The standard interval formula assumes
+        independent observations, so the true coverage of this "95%" band is
+        likely wider than 95%.</p>
+
+      <h3>Towns we won't estimate</h3>
+      <p>Zillow's coverage is uneven. Some towns have only a couple of years of
+        recorded values — Huntington has 33 monthly observations beginning
+        November 2023. Any town with fewer than 36 monthly observations gets no
+        estimate at all. The site tells you the data is insufficient rather than
+        showing a number it cannot stand behind. Currently, 14 of roughly 190
+        towns fall below this threshold.</p>
+
+      <h3>Limitations</h3>
+      <p>The model assumes the post-2012 trend continues. It does not know about
+        interest rates, housing inventory, zoning changes, or recessions, and it
+        would not have anticipated the 2008 crash had it been running in 2007.
+        Read longer-horizon figures as "where the current trend points," not as
+        a forecast of what will happen. These figures are a snapshot through the
+        committed dataset (July 2026).</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-top">
+    <div>
+      <div class="footer-brand"><span class="mark">LI</span> LI Housing Market</div>
+      <p class="footer-blurb">An independent data overview of Long Island's housing
+        market, built from federal housing-finance data and current market
+        listings.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Explore</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="nassau.html">Nassau County</a></li>
+        <li><a href="suffolk.html">Suffolk County</a></li>
+        <li><a href="comparison.html">Compare counties</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Nassau towns</h4>
+      <ul>
+        <li><a href="nassau.html#garden-city">Garden City</a></li>
+        <li><a href="nassau.html#great-neck">Great Neck</a></li>
+        <li><a href="nassau.html#levittown">Levittown</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Suffolk towns</h4>
+      <ul>
+        <li><a href="suffolk.html#huntington">Huntington</a></li>
+        <li><a href="suffolk.html#southampton">Southampton (Hamptons)</a></li>
+        <li><a href="suffolk.html#riverhead">Riverhead / North Fork</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-inner">
+    <div>Long Island Housing Market · Sources &amp; Methodology</div>
+    <div><a href="index.html">← Back to home</a></div>
+  </div>
+</footer>
+
+<script src="data.js"></script>
+<script>
+  initSiteSearch("headerSearch", "headerSuggest");
+</script>
+
+</body>
+</html>

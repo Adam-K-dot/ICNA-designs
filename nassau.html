@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Nassau County Housing Market, 1986–2026</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%2314532d%22/%3E%3Ctext x=%2216%22 y=%2222%22 font-size=%2214%22 font-family=%22sans-serif%22 font-weight=%22700%22 fill=%22%23ffffff%22 text-anchor=%22middle%22%3ELI%3C/text%3E%3C/svg%3E" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="ticker-bar">
+  <div class="ticker-inner">
+    <span class="ticker-item"><span class="t-lbl">Nassau median</span> $899K <span class="t-up">▲</span></span>
+    <span class="ticker-sep">·</span>
+    <span class="ticker-item"><span class="t-lbl">vs. 2024</span> +$58.6K</span>
+    <span class="ticker-sep">·</span>
+    <span class="ticker-item"><span class="t-lbl">Latest actual</span> $959,250 (Jun. 2026)</span>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="nav-wrap">
+    <div class="brand">
+      <span class="mark">LI</span>
+      <span>LI Housing Market<span class="brand-sub">Nassau &amp; Suffolk data</span></span>
+    </div>
+    <div class="header-search">
+      <span class="search-icon">🔍</span>
+      <input id="headerSearch" type="text" placeholder="Search a town, ZIP area, or county…" autocomplete="off" />
+      <div class="search-suggest" id="headerSuggest"></div>
+    </div>
+    <nav class="site-nav">
+      <a href="index.html">Home</a>
+      <a href="nassau.html" class="active">Nassau County</a>
+      <a href="suffolk.html">Suffolk County</a>
+      <a href="comparison.html">Compare Counties</a>
+      <a href="sources.html">Sources</a>
+    </nav>
+  </div>
+</header>
+
+<div class="breadcrumb-bar">
+  <div class="breadcrumb">
+    <a href="index.html">Home</a><span class="sep">/</span><span class="current">Nassau County</span>
+  </div>
+</div>
+
+<main>
+
+  <section class="hero page-hero">
+    <div class="hero-inner">
+      <p class="eyebrow">Nassau County, New York</p>
+      <h1>Long Island's inner suburb, and its priciest housing market.</h1>
+      <p class="lead">
+        Nassau sits directly east of Queens — the first stop off the Long Island
+        Rail Road and the birthplace of postwar American suburbia. It's the more
+        built-out, more expensive of Long Island's two counties, and has stayed
+        that way for 40 years running.
+      </p>
+      <div class="hero-chips">
+        <span class="hero-chip">📍 6 towns profiled below</span>
+        <span class="hero-chip">🏡 median $899K (2025)</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section tight">
+    <div class="grid-4">
+      <div class="stat-tile icon-tile">
+        <div class="tile-ic">💰</div>
+        <div><div class="label">Median price, 2025</div><div class="value">$899K</div><div class="delta">+ $58.6K vs. 2024</div></div>
+      </div>
+      <div class="stat-tile icon-tile">
+        <div class="tile-ic">🕰️</div>
+        <div><div class="label">Median price, 1986</div><div class="value">$182K</div><div class="delta">40 years ago</div></div>
+      </div>
+      <div class="stat-tile icon-tile">
+        <div class="tile-ic">📈</div>
+        <div><div class="label">Growth since 1986</div><div class="value">≈ 4.9×</div><div class="delta">roughly +394%</div></div>
+      </div>
+      <div class="stat-tile icon-tile">
+        <div class="tile-ic">🏛️</div>
+        <div><div class="label">Census stock value</div><div class="value">$684.7K</div><div class="delta">2020–24 ACS estimate</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section tight">
+    <div class="grid-2">
+      <div class="chart-card">
+        <div class="chart-head">
+          <h3>Nassau County estimated median home price, 1986–2026</h3>
+        </div>
+        <span class="chart-note">Latest actual: $959,250 (Jun. 2026) · nominal dollars</span>
+        <div class="chart-canvas-wrap">
+          <canvas id="nassauChart"></canvas>
+        </div>
+        <button class="table-toggle" onclick="toggleTable('nassauTableWrap', this)">View data table</button>
+        <div class="data-table-wrap" id="nassauTableWrap">
+          <table class="data-table" id="nassauTable">
+            <caption>Nassau County — FHFA House Price Index (2000=100) and estimated median sale price by year. Click a column header to sort.</caption>
+            <thead>
+              <tr><th>Year</th><th>HPI (2000=100)</th><th>Est. median price</th></tr>
+            </thead>
+            <tbody id="nassauTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="li-map-card">
+        <div class="chart-head"><h3>Where Nassau sits on Long Island</h3></div>
+        <div class="li-map-wrap" id="liMapMini">
+          <svg viewBox="0 0 1000 320" xmlns="http://www.w3.org/2000/svg">
+            <path class="region nassau" data-title="Nassau County" data-sub="You are here"
+              d="M10,110 C60,80 150,72 225,80 C255,85 262,108 260,138 C257,172 222,203 148,207 C78,210 28,190 12,155 Z" />
+            <path class="region suffolk muted" data-title="Suffolk County" data-sub="View Suffolk data" data-href="suffolk.html"
+              d="M270,80 C345,67 430,66 500,72 C540,76 560,66 600,52 C660,32 760,20 850,30 C900,36 940,48 955,68 C965,82 955,98 920,100 C880,103 840,96 800,104 C775,109 760,122 762,138 C764,155 785,168 815,178 C860,193 915,198 950,215 C972,226 975,245 950,255 C910,270 850,262 805,245 C770,232 745,210 720,190 C700,175 685,158 660,150 C635,142 610,150 590,168 C560,195 500,212 420,210 C345,208 280,192 268,160 C262,138 264,105 270,80 Z" />
+            <text class="region-label" x="135" y="150" text-anchor="middle">NASSAU</text>
+            <text class="region-label" x="470" y="145" text-anchor="middle" opacity="0.7">SUFFOLK</text>
+
+            <circle class="town-dot" r="6" cx="150" cy="115" data-title="Garden City" data-sub="Village · est. 1869" data-href="#garden-city"/>
+            <text class="town-label" x="150" y="105" text-anchor="middle">Garden City</text>
+            <circle class="town-dot" r="6" cx="235" cy="102" data-title="Great Neck" data-sub="The real-life “West Egg”" data-href="#great-neck"/>
+            <text class="town-label" x="235" y="92" text-anchor="middle">Great Neck</text>
+            <circle class="town-dot" r="6" cx="120" cy="185" data-title="Long Beach" data-sub="Barrier-island city" data-href="#long-beach"/>
+            <text class="town-label" x="120" y="200" text-anchor="middle">Long Beach</text>
+            <circle class="town-dot" r="6" cx="185" cy="150" data-title="Levittown" data-sub="1949's $7,990 starter homes" data-href="#levittown"/>
+            <text class="town-label" x="185" y="165" text-anchor="middle">Levittown</text>
+          </svg>
+          <div class="map-tooltip" id="mapTooltipMini"></div>
+        </div>
+        <p class="map-caption">Stylized, not to scale. Click a dot to jump to that town below.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section tight">
+    <div class="callout">
+      <strong>How to read the chart:</strong> 1986–2024 figures are estimated by
+      scaling the FHFA's county-level House Price Index to a real 2025 market
+      anchor (Realtor.com's median listing price). They track real appreciation
+      closely but are not verified sale-price medians for those years. The 2025
+      and 2026 points are actual Realtor.com figures. Full methodology on the
+      <a href="sources.html">Sources page</a>.
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="section-title">Why Nassau costs more</h2>
+    <p class="section-sub">
+      Nassau's premium over Suffolk isn't new — it's baked into the county's
+      geography and history. Nassau is Long Island's western county, roughly
+      20–35 miles from Manhattan, and was almost entirely built out by the 1970s.
+      There's very little vacant land left to develop, so new supply barely moves
+      the market. Suffolk, by contrast, still had farmland and open land to build
+      on well into the 2000s.
+    </p>
+    <p class="section-sub">
+      The county's identity was set by two forces: Robert Moses's mid-century
+      parkway system, which made a car-based commuter suburb possible, and William
+      Levitt's Levittown, built in the late 1940s as mass-produced, affordable
+      housing for returning veterans. What started as entry-level housing is now
+      some of the most expensive middle-class real estate in the country — and
+      the North Shore "Gold Coast," once home to Gatsby-era estates, remains one
+      of the priciest pockets in the New York metro area.
+    </p>
+  </section>
+
+  <section class="section tight">
+    <div class="section-head-row">
+      <div>
+        <h2 class="section-title">Nassau towns, in brief</h2>
+        <p class="section-sub">A sample of Nassau's very different micro-markets — from its largest town to its most exclusive villages.</p>
+      </div>
+    </div>
+
+    <div class="town-filter">
+      <span class="search-icon">🔍</span>
+      <input id="nassauTownFilter" type="text" placeholder="Filter towns by name…" autocomplete="off" />
+    </div>
+
+    <div class="grid-3" id="nassauTownGrid">
+      <div class="town-card" id="hempstead">
+        <h4>Hempstead (Town) <span class="tag">Town</span></h4>
+        <div class="town-figures">$455,700 median value (2019)</div>
+        <p>New York State's most populous town — 22 villages and 38 hamlets across
+          191 square miles, including Levittown, Long Beach, and Hofstra
+          University. Median household income around $84,000.</p>
+      </div>
+      <div class="town-card" id="garden-city">
+        <h4>Garden City <span class="tag">Village</span></h4>
+        <div class="town-figures">$186,600 median household income</div>
+        <p>A meticulously planned village dating to 1869, known for strict
+          zoning, three golf clubs, and top-rated schools — one of Nassau's most
+          affluent addresses.</p>
+      </div>
+      <div class="town-card" id="great-neck">
+        <h4>Great Neck <span class="tag">Villages</span></h4>
+        <div class="town-figures">The real-life "West Egg"</div>
+        <p>A North Shore peninsula of nine villages that inspired F. Scott
+          Fitzgerald's <em>The Great Gatsby</em>. Prized for its schools and a
+          direct LIRR line into Manhattan.</p>
+      </div>
+      <div class="town-card" id="levittown">
+        <h4>Levittown <span class="tag">Community</span></h4>
+        <div class="town-figures">$7,990 original 1949 sale price</div>
+        <p>The postwar community that started it all — mass-produced ranch
+          homes sold to WWII veterans for around $108,000 in today's dollars.
+          Still one of Nassau's more affordable areas.</p>
+      </div>
+      <div class="town-card" id="long-beach">
+        <h4>Long Beach <span class="tag">City</span></h4>
+        <div class="town-figures">Barrier-island city</div>
+        <p>A beachfront city on a barrier island south of Hempstead — a
+          year-round surf town with its own commuter rail branch and a housing
+          stock still recovering infrastructure-wise from Hurricane Sandy.</p>
+      </div>
+      <div class="town-card" id="gold-coast">
+        <h4>The Gold Coast <span class="tag">Region</span></h4>
+        <div class="town-figures">Historic estate country</div>
+        <p>The Gatsby-era estate belt along the North Shore — Great Neck to
+          Oyster Bay — still commands some of the highest per-acre land values
+          on Long Island.</p>
+      </div>
+    </div>
+    <p class="town-filter-empty" id="nassauTownEmpty">No towns match that search.</p>
+  </section>
+
+  <section class="section tight">
+    <div class="card">
+      <p style="margin:0; color: var(--ink-secondary); font-size:0.9rem;">
+        <strong>For context:</strong> the U.S. Census Bureau's American Community
+        Survey (2020–2024, 5-year estimate) puts Nassau's median value of all
+        owner-occupied housing units — including long-owned homes not currently
+        for sale — at <strong>$684,700</strong>. That figure runs lower than the
+        current market medians above because it reflects the entire owned housing
+        stock, not just homes that changed hands recently.
+      </p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-top">
+    <div>
+      <div class="footer-brand"><span class="mark">LI</span> LI Housing Market</div>
+      <p class="footer-blurb">An independent data overview of Long Island's housing
+        market, built from federal housing-finance data and current market
+        listings.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Explore</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="suffolk.html">Suffolk County</a></li>
+        <li><a href="comparison.html">Compare counties</a></li>
+        <li><a href="sources.html">Sources &amp; methodology</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Nassau towns</h4>
+      <ul>
+        <li><a href="#hempstead">Hempstead (Town)</a></li>
+        <li><a href="#garden-city">Garden City</a></li>
+        <li><a href="#great-neck">Great Neck</a></li>
+        <li><a href="#levittown">Levittown</a></li>
+        <li><a href="#long-beach">Long Beach</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Suffolk towns</h4>
+      <ul>
+        <li><a href="suffolk.html#huntington">Huntington</a></li>
+        <li><a href="suffolk.html#southampton">Southampton (Hamptons)</a></li>
+        <li><a href="suffolk.html#riverhead">Riverhead / North Fork</a></li>
+        <li><a href="suffolk.html#brookhaven">Brookhaven</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-inner">
+    <div>Long Island Housing Market · Nassau County</div>
+    <div><a href="suffolk.html">See Suffolk County →</a> · <a href="comparison.html">Compare both counties →</a></div>
+  </div>
+</footer>
+
+<script src="chart.umd.js"></script>
+<script src="data.js"></script>
+<script>
+  renderLineChart("nassauChart", [
+    { label: "Nassau County", data: LI_DATA.priceEstimate.nassau, color: "#008300" },
+  ]);
+
+  (function () {
+    const body = document.getElementById("nassauTableBody");
+    LI_DATA.years.forEach((y, i) => {
+      const hpi = LI_DATA.hpi.nassau[i];
+      const price = LI_DATA.priceEstimate.nassau[i];
+      body.insertAdjacentHTML(
+        "beforeend",
+        `<tr><td>${y}</td><td>${hpi !== null ? hpi.toFixed(2) : "—"}</td><td>${fmtUSD(price)}</td></tr>`
+      );
+    });
+  })();
+
+  initSortableTable("nassauTable");
+  initSiteSearch("headerSearch", "headerSuggest");
+  initTownFilter("nassauTownFilter", "nassauTownGrid", "nassauTownEmpty");
+  initMapTooltips("liMapMini", "mapTooltipMini");
+</script>
+
+</body>
+</html>

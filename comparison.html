@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Nassau vs. Suffolk — Housing Market Comparison</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%2314532d%22/%3E%3Ctext x=%2216%22 y=%2222%22 font-size=%2214%22 font-family=%22sans-serif%22 font-weight=%22700%22 fill=%22%23ffffff%22 text-anchor=%22middle%22%3ELI%3C/text%3E%3C/svg%3E" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="ticker-bar">
+  <div class="ticker-inner">
+    <span class="ticker-item"><span class="t-lbl">Nassau</span> $899K</span>
+    <span class="ticker-sep">·</span>
+    <span class="ticker-item"><span class="t-lbl">Suffolk</span> $899K</span>
+    <span class="ticker-sep">·</span>
+    <span class="ticker-item"><span class="t-lbl">2026 gap</span> Nassau +$22.3K</span>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="nav-wrap">
+    <div class="brand">
+      <span class="mark">LI</span>
+      <span>LI Housing Market<span class="brand-sub">Nassau &amp; Suffolk data</span></span>
+    </div>
+    <div class="header-search">
+      <span class="search-icon">🔍</span>
+      <input id="headerSearch" type="text" placeholder="Search a town, ZIP area, or county…" autocomplete="off" />
+      <div class="search-suggest" id="headerSuggest"></div>
+    </div>
+    <nav class="site-nav">
+      <a href="index.html">Home</a>
+      <a href="nassau.html">Nassau County</a>
+      <a href="suffolk.html">Suffolk County</a>
+      <a href="comparison.html" class="active">Compare Counties</a>
+      <a href="sources.html">Sources</a>
+    </nav>
+  </div>
+</header>
+
+<div class="breadcrumb-bar">
+  <div class="breadcrumb">
+    <a href="index.html">Home</a><span class="sep">/</span><span class="current">Compare Counties</span>
+  </div>
+</div>
+
+<main>
+
+  <section class="hero page-hero">
+    <div class="hero-inner">
+      <p class="eyebrow">Nassau vs. Suffolk</p>
+      <h1>Two counties, side by side, 1986–2026.</h1>
+      <p class="lead">
+        Nassau has usually — but not always — been the pricier county. The gap
+        between them has flipped sign several times over 40 years rather than
+        closing in a straight line.
+      </p>
+      <span class="county-pill nassau">● Nassau County</span>
+      &nbsp;<span class="county-pill suffolk">● Suffolk County</span>
+    </div>
+  </section>
+
+  <section class="section tight">
+    <div class="grid-2">
+      <div class="chart-card">
+        <div class="chart-head">
+          <h3>Estimated median home price, Nassau vs. Suffolk</h3>
+          <span class="chart-note">Nominal dollars</span>
+        </div>
+        <div class="chart-canvas-wrap">
+          <canvas id="comparisonChart"></canvas>
+        </div>
+        <button class="table-toggle" onclick="toggleTable('comparisonTableWrap', this)">View data table</button>
+        <div class="data-table-wrap" id="comparisonTableWrap">
+          <table class="data-table" id="comparisonTable">
+            <caption>Estimated median home price by county and year, with the Nassau–Suffolk gap. Click a column header to sort.</caption>
+            <thead>
+              <tr><th>Year</th><th>Nassau</th><th>Suffolk</th><th>Gap (Nassau − Suffolk)</th></tr>
+            </thead>
+            <tbody id="comparisonTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="li-map-card">
+        <div class="chart-head"><h3>Both counties, one island</h3></div>
+        <div class="li-map-wrap" id="liMap">
+          <svg viewBox="0 0 1000 320" xmlns="http://www.w3.org/2000/svg">
+            <path class="region nassau" data-title="Nassau County" data-sub="Median $899K · click to open" data-href="nassau.html"
+              d="M10,110 C60,80 150,72 225,80 C255,85 262,108 260,138 C257,172 222,203 148,207 C78,210 28,190 12,155 Z" />
+            <path class="region suffolk" data-title="Suffolk County" data-sub="Median $899K · click to open" data-href="suffolk.html"
+              d="M270,80 C345,67 430,66 500,72 C540,76 560,66 600,52 C660,32 760,20 850,30 C900,36 940,48 955,68 C965,82 955,98 920,100 C880,103 840,96 800,104 C775,109 760,122 762,138 C764,155 785,168 815,178 C860,193 915,198 950,215 C972,226 975,245 950,255 C910,270 850,262 805,245 C770,232 745,210 720,190 C700,175 685,158 660,150 C635,142 610,150 590,168 C560,195 500,212 420,210 C345,208 280,192 268,160 C262,138 264,105 270,80 Z" />
+            <text class="region-label" x="135" y="150" text-anchor="middle">NASSAU</text>
+            <text class="region-label" x="470" y="145" text-anchor="middle">SUFFOLK</text>
+          </svg>
+          <div class="map-tooltip" id="mapTooltip"></div>
+        </div>
+        <div class="legend-row" style="margin-top:14px;">
+          <span class="legend-item"><span class="legend-swatch" style="background:#008300"></span>Nassau — click to explore</span>
+          <span class="legend-item"><span class="legend-swatch" style="background:#2a78d6"></span>Suffolk — click to explore</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section tight">
+    <div class="chart-card">
+      <div class="chart-head">
+        <h3>Who's costlier — the Nassau–Suffolk price gap</h3>
+        <span class="chart-note">Bars above zero: Nassau costlier · below zero: Suffolk costlier</span>
+      </div>
+      <div class="chart-canvas-wrap" style="height: 260px;">
+        <canvas id="gapChart"></canvas>
+      </div>
+      <div class="legend-row">
+        <span class="legend-item"><span class="legend-swatch" style="background:#008300"></span>Nassau costlier</span>
+        <span class="legend-item"><span class="legend-swatch" style="background:#2a78d6"></span>Suffolk costlier</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="section-title">The gap isn't a straight line</h2>
+    <p class="section-sub">
+      The common assumption is that Nassau has always cost more and Suffolk has
+      been steadily catching up. The data tells a slightly messier story. Nassau
+      led through the 1980s and 90s and again through the mid-2010s boom, but
+      Suffolk actually pulled ahead during the mid-2000s bubble and again briefly
+      in 2024 — likely reflecting how hot the Hamptons and North Fork luxury
+      markets got relative to Nassau's more built-out, income-capped suburbs. By
+      2025 the two counties were essentially tied at $899,000, before Nassau
+      edged back ahead in 2026.
+    </p>
+    <p class="section-sub">
+      What is consistent: both counties move together on the big swings — the
+      2000s runup, the 2008 crash, and the 2020s surge all hit Nassau and Suffolk
+      at roughly the same time and to a similar degree. Long Island's housing
+      market behaves as one region reacting to the same forces — interest rates,
+      NYC commuting patterns, and remote work — even though the two counties
+      rarely sit at exactly the same price point.
+    </p>
+  </section>
+
+  <section class="section tight">
+    <div class="grid-2">
+      <div class="card">
+        <h3 style="margin-top:0; color: var(--green-800);">Nassau, at a glance</h3>
+        <p style="color:var(--ink-secondary); font-size:0.92rem; line-height:1.6;">
+          Smaller, closer to NYC, built out decades ago. Higher price floor, less
+          new supply, and a market driven by commuter demand and a fixed housing
+          stock. <a href="nassau.html">Full Nassau overview →</a>
+        </p>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0; color: var(--green-800);">Suffolk, at a glance</h3>
+        <p style="color:var(--ink-secondary); font-size:0.92rem; line-height:1.6;">
+          Larger, more land, a wider spread of price points — from affordable
+          South Shore towns to the ultra-luxury Hamptons. More volatile, and
+          increasingly competitive with Nassau on price.
+          <a href="suffolk.html">Full Suffolk overview →</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-top">
+    <div>
+      <div class="footer-brand"><span class="mark">LI</span> LI Housing Market</div>
+      <p class="footer-blurb">An independent data overview of Long Island's housing
+        market, built from federal housing-finance data and current market
+        listings.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Explore</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="nassau.html">Nassau County</a></li>
+        <li><a href="suffolk.html">Suffolk County</a></li>
+        <li><a href="sources.html">Sources &amp; methodology</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Nassau towns</h4>
+      <ul>
+        <li><a href="nassau.html#garden-city">Garden City</a></li>
+        <li><a href="nassau.html#great-neck">Great Neck</a></li>
+        <li><a href="nassau.html#levittown">Levittown</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Suffolk towns</h4>
+      <ul>
+        <li><a href="suffolk.html#huntington">Huntington</a></li>
+        <li><a href="suffolk.html#southampton">Southampton (Hamptons)</a></li>
+        <li><a href="suffolk.html#riverhead">Riverhead / North Fork</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-inner">
+    <div>Long Island Housing Market · County comparison</div>
+    <div>Figures sourced from FHFA, Realtor.com, and U.S. Census Bureau data — see <a href="sources.html">Sources &amp; Methodology</a>.</div>
+  </div>
+</footer>
+
+<script src="chart.umd.js"></script>
+<script src="data.js"></script>
+<script>
+  renderLineChart("comparisonChart", [
+    { label: "Nassau County", data: LI_DATA.priceEstimate.nassau, color: "#008300" },
+    { label: "Suffolk County", data: LI_DATA.priceEstimate.suffolk, color: "#2a78d6" },
+  ]);
+
+  renderGapChart("gapChart", LI_DATA.gap, "#008300", "#2a78d6");
+
+  (function () {
+    const body = document.getElementById("comparisonTableBody");
+    LI_DATA.years.forEach((y, i) => {
+      const n = LI_DATA.priceEstimate.nassau[i];
+      const s = LI_DATA.priceEstimate.suffolk[i];
+      const gap = LI_DATA.gap[i];
+      const gapStr = (gap >= 0 ? "+" : "−") + fmtUSD(Math.abs(gap));
+      body.insertAdjacentHTML(
+        "beforeend",
+        `<tr><td>${y}</td><td>${fmtUSD(n)}</td><td>${fmtUSD(s)}</td><td>${gapStr}</td></tr>`
+      );
+    });
+  })();
+
+  initSortableTable("comparisonTable");
+  initSiteSearch("headerSearch", "headerSuggest");
+  initMapTooltips("liMap", "mapTooltip");
+</script>
+
+</body>
+</html>

@@ -1,0 +1,14 @@
+# Local unpacked snapshots (superseded by tracked source at repo root)
+v1/
+v2/
+v3/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Large source dataset — regenerate with backend/refresh_data.py
+backend/data/City_zhvi_*.csv

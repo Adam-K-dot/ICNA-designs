@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Long Island Housing Market, 1986–2026</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%2314532d%22/%3E%3Ctext x=%2216%22 y=%2222%22 font-size=%2214%22 font-family=%22sans-serif%22 font-weight=%22700%22 fill=%22%23ffffff%22 text-anchor=%22middle%22%3ELI%3C/text%3E%3C/svg%3E" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="ticker-bar">
+  <div class="ticker-inner">
+    <span class="ticker-item"><span class="t-lbl">Nassau median</span> $899K <span class="t-up">▲</span></span>
+    <span class="ticker-sep">·</span>
+    <span class="ticker-item"><span class="t-lbl">Suffolk median</span> $899K <span class="t-up">▲</span></span>
+    <span class="ticker-sep">·</span>
+    <span class="ticker-item"><span class="t-lbl">Latest update</span> Jun. 2026</span>
+    <span class="ticker-sep">·</span>
+    <span class="ticker-item"><span class="t-lbl">Tracking</span> 1986 – 2026</span>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="nav-wrap">
+    <div class="brand">
+      <span class="mark">LI</span>
+      <span>LI Housing Market<span class="brand-sub">Nassau &amp; Suffolk data</span></span>
+    </div>
+    <div class="header-search">
+      <span class="search-icon">🔍</span>
+      <input id="headerSearch" type="text" placeholder="Search a town, ZIP area, or county…" autocomplete="off" />
+      <div class="search-suggest" id="headerSuggest"></div>
+    </div>
+    <nav class="site-nav">
+      <a href="index.html" class="active">Home</a>
+      <a href="nassau.html">Nassau County</a>
+      <a href="suffolk.html">Suffolk County</a>
+      <a href="comparison.html">Compare Counties</a>
+      <a href="sources.html">Sources</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <p class="eyebrow">Long Island, New York · 1986 – 2026</p>
+      <h1>Four decades of Long Island housing, county by county.</h1>
+      <p class="lead">
+        Search any town, or browse Nassau and Suffolk directly, to see how home
+        prices moved from the mid-1980s through today — the 2008 crash, the slow
+        2010s recovery, and the sharp run-up since 2020.
+      </p>
+
+      <form class="hero-search" onsubmit="return false;">
+        <input id="heroSearch" type="text" placeholder="Try “Garden City,” “Huntington,” or “Suffolk”…" autocomplete="off" />
+        <button type="button" onclick="document.getElementById('heroSearch').dispatchEvent(new KeyboardEvent('keydown',{key:'Enter'}))">Search</button>
+        <div class="hero-search-suggest" id="heroSuggest"></div>
+      </form>
+
+      <div class="hero-chips">
+        <span class="hero-chip">🏡 13 towns profiled</span>
+        <span class="hero-chip">📈 40 years of price data</span>
+        <span class="hero-chip">🗺️ Interactive county map</span>
+      </div>
+
+      <div class="hero-stats">
+        <div class="hero-stat"><div class="num">$899K</div><div class="lbl">Nassau median, 2025</div></div>
+        <div class="hero-stat"><div class="num">$899K</div><div class="lbl">Suffolk median, 2025</div></div>
+        <div class="hero-stat"><div class="num">~5x</div><div class="lbl">Price growth, Nassau, 1986→2025</div></div>
+        <div class="hero-stat"><div class="num">40 yrs</div><div class="lbl">of tracked market history</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section tight">
+    <div class="section-head-row">
+      <div>
+        <h2 class="section-title">What's your home worth?</h2>
+        <p class="section-sub">Pick a town and a year to see what a least-squares regression on real Zillow Home Value Index data estimates — with a 95% prediction interval, not a made-up confidence score.</p>
+      </div>
+    </div>
+
+    <div class="estimator-card">
+      <form class="estimator-form" onsubmit="return false;">
+        <select id="estTown">
+          <option value="">Select a town…</option>
+        </select>
+        <input id="estYear" type="number" min="2012" max="2035" step="1" value="2028" placeholder="Year" />
+        <button type="button" id="estBtn">Get estimate</button>
+      </form>
+
+      <div class="estimator-result" id="estResult" hidden>
+        <div class="estimator-result-main">
+          <div class="estimator-value-block">
+            <div class="estimator-label">Estimated value</div>
+            <div class="estimator-value" id="estValue">$0</div>
+            <div class="estimator-range" id="estRange"></div>
+          </div>
+          <div class="estimator-meter-block">
+            <div class="estimator-label">Model fit (R²)</div>
+            <div class="meter"><div class="meter-track"><div class="meter-fill" id="estMeterFill"></div></div></div>
+            <div class="estimator-meter-value" id="estConfidenceText"></div>
+          </div>
+        </div>
+        <div class="estimator-comps">
+          <div class="estimator-label">How this estimate was produced</div>
+          <div class="comp-chips" id="estComps"></div>
+        </div>
+      </div>
+
+      <div class="estimator-loading" id="estLoading" hidden>Fitting the model…</div>
+      <div class="estimator-loading" id="estError" hidden></div>
+
+      <p class="estimator-disclaimer">📊 <strong>How this works.</strong> Estimates come from a
+        least-squares regression fit to real Zillow Home Value Index data for each town
+        (2012 onward), served by the local API in <code>backend/</code>. The range is a 95%
+        prediction interval — it describes scatter around the fitted trend, and assumes
+        that trend continues. Towns with fewer than 36 months of data get no estimate at all.
+        <a href="sources.html#methodology">Full methodology →</a></p>
+    </div>
+  </section>
+
+  <section class="section tight">
+    <div class="section-head-row">
+      <div>
+        <h2 class="section-title">Explore the map</h2>
+        <p class="section-sub">Hover a town for a quick fact, or click a county to open its full data page.</p>
+      </div>
+    </div>
+
+    <div class="li-map-card">
+      <div class="li-map-wrap" id="liMap">
+        <svg viewBox="0 0 1000 320" xmlns="http://www.w3.org/2000/svg">
+          <path class="region nassau" data-title="Nassau County" data-sub="Median $899K · click to open" data-href="nassau.html"
+            d="M10,110 C60,80 150,72 225,80 C255,85 262,108 260,138 C257,172 222,203 148,207 C78,210 28,190 12,155 Z" />
+          <path class="region suffolk" data-title="Suffolk County" data-sub="Median $899K · click to open" data-href="suffolk.html"
+            d="M270,80 C345,67 430,66 500,72 C540,76 560,66 600,52 C660,32 760,20 850,30 C900,36 940,48 955,68 C965,82 955,98 920,100 C880,103 840,96 800,104 C775,109 760,122 762,138 C764,155 785,168 815,178 C860,193 915,198 950,215 C972,226 975,245 950,255 C910,270 850,262 805,245 C770,232 745,210 720,190 C700,175 685,158 660,150 C635,142 610,150 590,168 C560,195 500,212 420,210 C345,208 280,192 268,160 C262,138 264,105 270,80 Z" />
+
+          <text class="region-label" x="135" y="150" text-anchor="middle">NASSAU</text>
+          <text class="region-label" x="470" y="145" text-anchor="middle">SUFFOLK</text>
+
+          <circle class="town-dot" r="5" cx="150" cy="115" data-title="Garden City" data-sub="Nassau · planned village, est. 1869" data-href="nassau.html#garden-city"/>
+          <text class="town-label" x="150" y="105" text-anchor="middle">Garden City</text>
+
+          <circle class="town-dot" r="5" cx="235" cy="102" data-title="Great Neck" data-sub="Nassau · the real-life “West Egg”" data-href="nassau.html#great-neck"/>
+          <text class="town-label" x="235" y="92" text-anchor="middle">Great Neck</text>
+
+          <circle class="town-dot" r="5" cx="120" cy="185" data-title="Long Beach" data-sub="Nassau · barrier-island city" data-href="nassau.html#long-beach"/>
+          <text class="town-label" x="120" y="200" text-anchor="middle">Long Beach</text>
+
+          <circle class="town-dot" r="5" cx="330" cy="90" data-title="Huntington" data-sub="Suffolk · North Shore commuter town" data-href="suffolk.html#huntington"/>
+          <text class="town-label" x="330" y="80" text-anchor="middle">Huntington</text>
+
+          <circle class="town-dot" r="5" cx="555" cy="100" data-title="Brookhaven" data-sub="Suffolk · largest town by area" data-href="suffolk.html#brookhaven"/>
+          <text class="town-label" x="555" y="90" text-anchor="middle">Brookhaven</text>
+
+          <circle class="town-dot" r="5" cx="470" cy="190" data-title="Islip &amp; Babylon" data-sub="Suffolk · South Shore commuter belt" data-href="suffolk.html#babylon-islip"/>
+          <text class="town-label" x="470" y="205" text-anchor="middle">Islip / Babylon</text>
+
+          <circle class="town-dot" r="5" cx="620" cy="120" data-title="Riverhead" data-sub="Suffolk · North Fork &amp; wine country" data-href="suffolk.html#riverhead"/>
+          <text class="town-label" x="620" y="110" text-anchor="middle">Riverhead</text>
+
+          <circle class="town-dot" r="6" cx="900" cy="238" data-title="The Hamptons" data-sub="Suffolk · $8.5M median, Sagaponack (2016)" data-href="suffolk.html#southampton"/>
+          <text class="town-label" x="900" y="228" text-anchor="middle">The Hamptons</text>
+        </svg>
+        <div class="map-tooltip" id="mapTooltip"></div>
+      </div>
+      <p class="map-caption">Stylized, not to scale — for orientation only.</p>
+    </div>
+  </section>
+
+  <section class="section tight">
+    <h2 class="section-title">Jump in</h2>
+    <p class="section-sub">
+      Nassau and Suffolk make up Long Island's roughly 2.8 million residents outside
+      New York City, but their housing markets have never moved in lockstep. Pick a
+      county to dig into its numbers, or jump straight to a side-by-side comparison.
+    </p>
+
+    <div class="tile-grid">
+      <a class="tile" href="nassau.html">
+        <div class="icon">🏙️</div>
+        <h3>Nassau County</h3>
+        <p>Long Island's inner suburb — Levittown, the Gold Coast, and the LIRR
+          commuter belt. Median prices, town snapshots, and the 40-year trend.</p>
+        <span class="go">View Nassau data →</span>
+      </a>
+      <a class="tile suffolk-tile" href="suffolk.html">
+        <div class="icon">🌊</div>
+        <h3>Suffolk County</h3>
+        <p>From Huntington's North Shore to the Hamptons and the North Fork —
+          Long Island's largest, fastest-changing housing market.</p>
+        <span class="go">View Suffolk data →</span>
+      </a>
+      <a class="tile" href="comparison.html">
+        <div class="icon">⚖️</div>
+        <h3>Compare Counties</h3>
+        <p>Nassau vs. Suffolk, side by side: one chart, four decades, and where
+          the gap between them has widened or closed.</p>
+        <span class="go">Compare Nassau &amp; Suffolk →</span>
+      </a>
+      <a class="tile" href="sources.html">
+        <div class="icon">📚</div>
+        <h3>Sources &amp; Methodology</h3>
+        <p>Where every number on this site comes from, and exactly how the
+          40-year price estimates were built.</p>
+        <span class="go">See the sources →</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="section tight">
+    <h2 class="section-title">40 years at a glance</h2>
+    <p class="section-sub">A few of the moments that shaped the numbers on the county pages.</p>
+
+    <div class="card">
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="year">1947–1951 · The Levittown boom (just before our window)</div>
+          <p>William Levitt's mass-produced ranch houses in Nassau County sold for
+            around $7,990 — roughly $108,000 in today's dollars — kicking off the
+            postwar suburbanization that defines Long Island's built environment to
+            this day. It's the backdrop for everything that follows.</p>
+        </div>
+        <div class="timeline-item">
+          <div class="year">1986 · Where our data starts</div>
+          <p>Long Island home prices are already climbing out of the late-1970s
+            slump. A typical Nassau home runs around $180K; Suffolk, still more
+            rural and farmland-heavy, is close behind at about $177K.</p>
+        </div>
+        <div class="timeline-item">
+          <div class="year">2005–2008 · The bubble and the crash</div>
+          <p>Prices roughly triple from their 1986 levels by the mid-2000s. The 2008
+            financial crisis stalls the run-up, and both counties lose 10–15% of
+            value over the following two years.</p>
+        </div>
+        <div class="timeline-item">
+          <div class="year">2010–2019 · A slow, uneven recovery</div>
+          <p>Long Island's recovery lags the national one for years. Suffolk in
+            particular stays roughly flat through the mid-2010s before prices
+            start climbing again.</p>
+        </div>
+        <div class="timeline-item">
+          <div class="year">2020–2025 · The pandemic-era run-up</div>
+          <p>Remote work sends New York City buyers looking for space, and Long
+            Island — an hour from Manhattan with beaches at both ends — becomes a
+            prime destination. Both counties push past their 2008 peaks and keep
+            climbing, crossing the $850K–$900K median mark by 2025.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-top">
+    <div>
+      <div class="footer-brand"><span class="mark">LI</span> LI Housing Market</div>
+      <p class="footer-blurb">An independent data overview of Long Island's housing
+        market, built from federal housing-finance data and current market
+        listings. Not affiliated with Nassau or Suffolk County government, or
+        any brokerage or MLS.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Explore</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="nassau.html">Nassau County</a></li>
+        <li><a href="suffolk.html">Suffolk County</a></li>
+        <li><a href="comparison.html">Compare counties</a></li>
+        <li><a href="sources.html">Sources &amp; methodology</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Nassau towns</h4>
+      <ul>
+        <li><a href="nassau.html#hempstead">Hempstead (Town)</a></li>
+        <li><a href="nassau.html#garden-city">Garden City</a></li>
+        <li><a href="nassau.html#great-neck">Great Neck</a></li>
+        <li><a href="nassau.html#levittown">Levittown</a></li>
+        <li><a href="nassau.html#long-beach">Long Beach</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Suffolk towns</h4>
+      <ul>
+        <li><a href="suffolk.html#huntington">Huntington</a></li>
+        <li><a href="suffolk.html#southampton">Southampton (Hamptons)</a></li>
+        <li><a href="suffolk.html#riverhead">Riverhead / North Fork</a></li>
+        <li><a href="suffolk.html#babylon-islip">Babylon &amp; Islip</a></li>
+        <li><a href="suffolk.html#brookhaven">Brookhaven</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-inner">
+    <div>© 2026 Long Island Housing Market · a data overview for Nassau &amp; Suffolk counties</div>
+    <div>Figures sourced from FHFA, Realtor.com, and U.S. Census Bureau data — see <a href="sources.html">Sources &amp; Methodology</a>.</div>
+  </div>
+</footer>
+
+<script src="chart.umd.js"></script>
+<script src="data.js"></script>
+<script src="estimator.js"></script>
+<script>
+  initSiteSearch("headerSearch", "headerSuggest");
+  initSiteSearch("heroSearch", "heroSuggest");
+  initMapTooltips("liMap", "mapTooltip");
+  initEstimator({
+    townSelect: "estTown",
+    yearInput: "estYear",
+    button: "estBtn",
+    loading: "estLoading",
+    error: "estError",
+    result: "estResult",
+  });
+</script>
+
+</body>
+</html>

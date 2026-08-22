@@ -1,0 +1,9 @@
+# Tested on Python 3.14.3 with fastapi 0.141.1, uvicorn 0.52.3, pandas 3.0.5,
+# numpy 2.5.2, requests 2.34.2, pytest 9.1.1, httpx 0.28.1.
+fastapi>=0.115
+uvicorn[standard]>=0.34
+pandas>=2.2
+numpy>=2.2
+requests>=2.32
+pytest>=8.3
+httpx>=0.28
