@@ -22,22 +22,18 @@ MODEL_DESCRIPTION = "log-linear OLS on Zillow ZHVI, 2012+"
 
 app = FastAPI(
     title="LI Housing Estimator API",
-    description=(
-        "Per-town home-value estimates for Nassau and Suffolk counties, from "
-        "log-linear regressions fit on Zillow ZHVI data (2012 onward)."
-    ),
+    description="...",
     version="1.0.0",
 )
 
-# The frontend is opened as static files, so its origin may be null or any
-# localhost port. These endpoints are read-only and carry no credentials.
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=["*"],   # read-only public GET API, no cookies or auth
     allow_methods=["GET"],
     allow_headers=["*"],
 )
-
+# The frontend is opened as static files, so its origin may be null or any
+# localhost port. These endpoints are read-only and carry no credentials.
 # Fitting ~188 tiny regressions takes a fraction of a second. We build the
 # registry on first use rather than at import time so that importing this
 # module (in tests, or for tooling) does not require the dataset on disk.
